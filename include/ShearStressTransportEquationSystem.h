@@ -109,9 +109,11 @@ public:
   const double gammaMinValue_{0.02};
   const double gammaMaxValue_{1.0};
 
+  // public because it contains a device lambda (CUDA requirement)
+  void compute_wall_normal_gradients();
+
 private:
   void register_wall_normal_gradient_bc(AlgorithmType, stk::mesh::Part*);
-  void compute_wall_normal_gradients();
 
   VectorFieldType* dwalldistdx_{nullptr};
   ScalarFieldType* nDotV_{nullptr};
