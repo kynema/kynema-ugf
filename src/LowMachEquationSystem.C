@@ -2810,6 +2810,17 @@ MomentumEquationSystem::assemble_and_solve(stk::mesh::FieldBase* deltaSolution)
     stk::mesh::parallel_sum<stk::ngp::DeviceSpace>(realm_.bulk_data(), fVecNgp);
     ngpUdiag.sync_to_device();
 
+    // Sum up contributions on periodic master/slave pairs; the slaves are
+    // skipped below and set from their masters afterwards
+    if (realm_.hasPeriodic_) {
+      const bool bypassFieldCheck = true;
+      const bool addMirrorNodes = true;
+      const bool setMirrorNodes = false;
+      realm_.periodicManager_->ngp_apply_constraints(
+        Udiag_, 1, bypassFieldCheck, addMirrorNodes, setMirrorNodes);
+      ngpUdiag.sync_to_device();
+    }
+
     const auto sel = stk::mesh::selectField(*Udiag_) &
                      meta.locally_owned_part() &
                      !(stk::mesh::selectUnion(realm_.get_slave_part_vector())) &
