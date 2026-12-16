@@ -97,7 +97,7 @@ do_the_multidimviews_test()
   int numResults = totalNumFields;
   IntViewType result("result", numResults);
 
-  sierra::kynema_ugf::NumNeededViews numNeededViews = {2, 2, 2, 0};
+  sierra::kynema_ugf::NumNeededViews numNeededViews = {2, 2, 2};
 
   int N = 4;
   const int bytes_per_team = 0;

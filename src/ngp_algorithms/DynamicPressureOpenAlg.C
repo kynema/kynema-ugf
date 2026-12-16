@@ -92,7 +92,6 @@ DynamicPressureOpenAlg<BcAlgTraits>::execute()
       const auto& mdot = scrViews.get_scratch_view_1D(mdotID);
       const auto& area = scrViews.get_scratch_view_2D(areavecID);
       const auto& vel = scrViews.get_scratch_view_2D(velID);
-      const auto meViews = scrViews.get_me_views(CURRENT_COORDINATES);
 
       for (int ip = 0; ip < BcAlgTraits::numFaceIp_; ++ip) {
         DoubleType asq = 0.0;
