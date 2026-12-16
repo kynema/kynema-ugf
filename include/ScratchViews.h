@@ -33,7 +33,7 @@ template <typename FieldInfoViewType>
 KOKKOS_INLINE_FUNCTION NumNeededViews
 count_needed_field_views(const FieldInfoViewType& neededFields)
 {
-  NumNeededViews numNeededViews = {0, 0, 0, 0};
+  NumNeededViews numNeededViews = {0, 0, 0};
 
   for (unsigned i = 0; i < neededFields.size(); ++i) {
     const auto& fieldInfo = neededFields(i);
@@ -238,9 +238,6 @@ public:
   inline SharedMemView<T***, SHMEM>&
   get_scratch_view_3D(const stk::mesh::FieldBase& field);
 
-  inline SharedMemView<T****, SHMEM>&
-  get_scratch_view_4D(const stk::mesh::FieldBase& field);
-
   KOKKOS_INLINE_FUNCTION
   SharedMemView<T*, SHMEM>& get_scratch_view_1D(const unsigned fieldOrdinal);
 
@@ -249,9 +246,6 @@ public:
 
   KOKKOS_INLINE_FUNCTION
   SharedMemView<T***, SHMEM>& get_scratch_view_3D(const unsigned fieldOrdinal);
-
-  KOKKOS_INLINE_FUNCTION
-  SharedMemView<T****, SHMEM>& get_scratch_view_4D(const unsigned fieldOrdinal);
 
   KOKKOS_INLINE_FUNCTION
   MasterElementViews<T, TEAMHANDLETYPE, SHMEM>&
@@ -345,19 +339,6 @@ ScratchViews<T, TEAMHANDLETYPE, SHMEM>::get_scratch_view_3D(
 }
 
 template <typename T, typename TEAMHANDLETYPE, typename SHMEM>
-SharedMemView<T****, SHMEM>&
-ScratchViews<T, TEAMHANDLETYPE, SHMEM>::get_scratch_view_4D(
-  const stk::mesh::FieldBase& field)
-{
-  //  STK_ThrowAssertMsg(fieldViews[field.mesh_meta_data_ordinal()] != nullptr,
-  //  "ScratchViews ERROR, trying to get 4D scratch-view for field
-  //  "<<field.name()<<" which wasn't declared as pre-req field.");
-  //  ViewT<SharedMemView<T****>>* vt =
-  //  static_cast<ViewT<SharedMemView<T****>>*>(fieldViews[field.mesh_meta_data_ordinal()]);
-  return fieldViews.get_scratch_view_4D(field.mesh_meta_data_ordinal());
-}
-
-template <typename T, typename TEAMHANDLETYPE, typename SHMEM>
 KOKKOS_INLINE_FUNCTION SharedMemView<T*, SHMEM>&
 ScratchViews<T, TEAMHANDLETYPE, SHMEM>::get_scratch_view_1D(
   const unsigned fieldOrdinal)
@@ -379,14 +360,6 @@ ScratchViews<T, TEAMHANDLETYPE, SHMEM>::get_scratch_view_3D(
   const unsigned fieldOrdinal)
 {
   return fieldViews.get_scratch_view_3D(fieldOrdinal);
-}
-
-template <typename T, typename TEAMHANDLETYPE, typename SHMEM>
-KOKKOS_INLINE_FUNCTION SharedMemView<T****, SHMEM>&
-ScratchViews<T, TEAMHANDLETYPE, SHMEM>::get_scratch_view_4D(
-  const unsigned fieldOrdinal)
-{
-  return fieldViews.get_scratch_view_4D(fieldOrdinal);
 }
 
 template <typename T, typename TEAMHANDLETYPE, typename SHMEM>

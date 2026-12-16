@@ -376,8 +376,6 @@ ABLWallFluxesAlg<BcAlgTraits>::execute()
       const auto& v_areavec = scrViewsFace.get_scratch_view_2D(areaVecID);
       const auto& v_wallnormdist = scrViewsFace.get_scratch_view_1D(wDistID);
 
-      const auto meViews = scrViewsFace.get_me_views(CURRENT_COORDINATES);
-
       for (int ip = 0; ip < BcAlgTraits::numFaceIp_; ++ip) {
 
         const int nodeL = meSCS->opposingNodes(feData.faceOrd, ip);

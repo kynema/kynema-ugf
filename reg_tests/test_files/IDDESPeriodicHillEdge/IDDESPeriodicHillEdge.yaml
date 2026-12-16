@@ -8,7 +8,7 @@ linear_solvers:
 - dump_hypre_matrix_stats: false
   #hypre_cfg_file: hypre_file.yaml
   #hypre_cfg_node: hypre_simple_precon
-  kspace: 1000
+  kspace: 100
   max_iterations: 1000
   method: hypre_gmres
   name: solve_mom
@@ -35,7 +35,7 @@ linear_solvers:
 - dump_hypre_matrix_stats: false
   #hypre_cfg_file: hypre_file.yaml
   #hypre_cfg_node: hypre_simple_precon
-  kspace: 1000
+  kspace: 100
   max_iterations: 1000
   method: hypre_gmres
   name: solve_scalar
@@ -61,7 +61,7 @@ linear_solvers:
 - dump_hypre_matrix_stats: false
   #hypre_cfg_file: hypre_file.yaml
   #hypre_cfg_node: hypre_elliptic
-  kspace: 1000
+  kspace: 100
   max_iterations: 1000
   method: hypre_gmres
   name: solve_elliptic

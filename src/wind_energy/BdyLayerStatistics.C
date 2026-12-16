@@ -203,6 +203,8 @@ BdyLayerStatistics::initialize()
 
   std::vector<double> heights_vec;
   bdyHeightAlg_->calc_height_levels(sel, *heightIndex_, heights_vec);
+  heightIndex_->modify_on_host();
+  heightIndex_->sync_to_device();
 
   const size_t nHeights = heights_vec.size();
   d_heights_ = ArrayType("d_heights_", nHeights);

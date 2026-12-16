@@ -154,6 +154,11 @@ ComputeSSTMaxLengthScaleElemAlgorithm::execute()
   if (realm_.hasPeriodic_) {
     realm_.periodic_field_max(maxLengthScale_, 1);
   }
+
+  // computed on host; device kernels (IDDES/DES TKE source, Strelets
+  // upwinding) read the device copy
+  maxLengthScale_->modify_on_host();
+  maxLengthScale_->sync_to_device();
 }
 
 } // namespace kynema_ugf

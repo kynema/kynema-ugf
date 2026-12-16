@@ -79,13 +79,8 @@ SSTMaxLengthScaleAlg<AlgTraits>::execute()
           dx += dxj * dxj;
         }
         dx = stk::math::sqrt(dx);
-        double& maxLengthL = maxLengthScale.get(nodeL, 0);
-        double& maxLengthR = maxLengthScale.get(nodeR, 0);
-
-        if (maxLengthL < dx)
-          Kokkos::atomic_add(&maxLengthL, dx - maxLengthL);
-        if (maxLengthR < dx)
-          Kokkos::atomic_add(&maxLengthR, dx - maxLengthR);
+        Kokkos::atomic_max(&maxLengthScale.get(nodeL, 0), dx);
+        Kokkos::atomic_max(&maxLengthScale.get(nodeR, 0), dx);
       }
     });
   maxLengthScale.modify_on_device();
