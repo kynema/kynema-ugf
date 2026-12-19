@@ -779,7 +779,10 @@ SolutionOptions::initialize_turbulence_constants()
   turbModelConstantMap_[TM_sigmaMax] = 1.0;
   turbModelConstantMap_[TM_ch1] = 3.0;
   turbModelConstantMap_[TM_ch2] = 1.0;
-  turbModelConstantMap_[TM_ch3] = 0.5;
+  // C_H3 of the Strelets hybrid blending: 2.0 as in Strelets, AIAA 2001-0879,
+  // Eq. 12, and Spalart et al., AIAA 2012-1174, Eq. 3. The 0.5 printed in
+  // Travin et al. (2002) is a typo.
+  turbModelConstantMap_[TM_ch3] = 2.0;
   turbModelConstantMap_[TM_tau_des] = 100.0 / 15.0;
   turbModelConstantMap_[TM_iddes_Cw] = 0.15;
   turbModelConstantMap_[TM_iddes_Cdt1] = 20.0;
