@@ -168,6 +168,8 @@ public:
   virtual double provide_norm_increment() const;
   virtual bool system_is_converged() const;
   virtual void post_external_data_transfer_work() {};
+  //! Clip fields that were overwritten by an overset (TIOGA) write-back
+  virtual void post_overset_update_work() {};
 
   virtual void register_wall_bc(
     stk::mesh::Part* /* part */,

@@ -53,6 +53,7 @@ public:
 
   void initial_work();
   virtual void post_external_data_transfer_work();
+  void post_overset_update_work() override { post_external_data_transfer_work(); }
   virtual void post_iter_work();
 
   void clip_min_distance_to_wall();
