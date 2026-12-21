@@ -382,6 +382,9 @@ SpalartAllmarasEquationSystem::register_inflow_bc(
 
   // extract the value for user specification
   InflowUserData userData = inflowBCData.userData_;
+  if (!userData.saNuTildaSpec_ && !userData.externalData_)
+    throw std::runtime_error(
+      "SA_EQS: no sa_nu_tilda specified at inflow: " + part->name());
   SANuTilda saNuTilda = userData.saNuTilda_;
   std::vector<double> userSpec(1);
   userSpec[0] = saNuTilda.saNuTilda_;
@@ -450,6 +453,9 @@ SpalartAllmarasEquationSystem::register_open_bc(
 
   // extract the value for user specification
   OpenUserData userData = openBCData.userData_;
+  if (!userData.saNuTildaSpec_)
+    throw std::runtime_error(
+      "SA_EQS: no sa_nu_tilda specified at open: " + part->name());
   SANuTilda saNuTilda = userData.saNuTilda_;
   std::vector<double> userSpec(1);
   userSpec[0] = saNuTilda.saNuTilda_;

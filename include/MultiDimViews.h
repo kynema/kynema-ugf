@@ -68,17 +68,10 @@ public:
     for (unsigned i = 0; i < numNeededViews.num3DViews; ++i) {
       views_3D[i] = nullptr;
     }
-#else
-    for (unsigned i = 0; i < numNeededViews.num1DViews; ++i) {
-      new (&views_1D[i]) SharedMemView1D;
-    }
-    for (unsigned i = 0; i < numNeededViews.num2DViews; ++i) {
-      new (&views_2D[i]) SharedMemView2D;
-    }
-    for (unsigned i = 0; i < numNeededViews.num3DViews; ++i) {
-      new (&views_3D[i]) SharedMemView3D;
-    }
 #endif
+    // On GPU the view members are already default-constructed. Constructing
+    // them again here makes nvcc emit numbered constants whose names can clash
+    // between translation units (nvlink "Size doesn't match").
   }
 
   KOKKOS_FUNCTION
