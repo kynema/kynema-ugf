@@ -69,8 +69,8 @@ public:
       views_3D[i] = nullptr;
     }
 #endif
-    // On GPU the view members are already default-constructed. Constructing them
-    // again here makes nvcc emit numbered constants whose names can clash
+    // On GPU the view members are already default-constructed. Constructing
+    // them again here makes nvcc emit numbered constants whose names can clash
     // between translation units (nvlink "Size doesn't match").
   }
 
