@@ -19,7 +19,7 @@ linear_solvers:
   segregated_solver: true
   simple_hypre_matrix_assemble: true
   sync_alg: 1
-  tolerance: 1e-5
+  tolerance: 1e-10
   type: hypre
   write_matrix_files: false
 
@@ -45,7 +45,7 @@ linear_solvers:
   reuse_linear_system: true
   simple_hypre_matrix_assemble: true
   sync_alg: 1
-  tolerance: 1e-5
+  tolerance: 1e-10
   type: hypre
   write_matrix_files: false
 
@@ -71,7 +71,7 @@ linear_solvers:
   reuse_linear_system: true
   simple_hypre_matrix_assemble: true
   sync_alg: 1
-  tolerance: 1e-5
+  tolerance: 1e-10
   type: hypre
   write_matrix_files: false
 
