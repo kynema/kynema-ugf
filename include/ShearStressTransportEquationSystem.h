@@ -68,6 +68,7 @@ public:
 
   void initial_work() override;
   void post_external_data_transfer_work() override;
+  void post_overset_update_work() override { post_external_data_transfer_work(); }
   void post_iter_work() final;
   void pre_iter_work() final;
 

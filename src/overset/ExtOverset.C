@@ -170,6 +170,7 @@ ExtOverset::exchange_solution()
     auto& mgr =
       dynamic_cast<OversetManagerTIOGA*>(realm->oversetManager_)->tiogaIface_;
     mgr.update_solution(realm->equationSystems_.oversetUpdater_->fields_);
+    realm->equationSystems_.post_overset_update_work();
   }
 #endif
 }
@@ -218,6 +219,7 @@ ExtOverset::update_solution()
     auto& mgr =
       dynamic_cast<OversetManagerTIOGA*>(realm->oversetManager_)->tiogaIface_;
     mgr.update_solution(fields);
+    realm->equationSystems_.post_overset_update_work();
   }
 #endif
 }

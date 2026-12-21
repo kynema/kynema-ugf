@@ -180,6 +180,7 @@ public:
   void post_iter_work();
 
   void post_external_data_transfer_work();
+  void post_overset_update_work();
 
   void register_overset_field_update(stk::mesh::FieldBase*, int, int);
 

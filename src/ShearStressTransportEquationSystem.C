@@ -452,6 +452,8 @@ ShearStressTransportEquationSystem::solve_and_update()
         realm_.overset_field_update(sdrEqSys_->sdr_, 1, 1);
         if (realm_.solutionOptions_->gammaEqActive_)
           realm_.overset_field_update(gammaEqSys_->gamma_, 1, 1);
+        // Fringe values come from TIOGA and bypass update_and_clip
+        post_overset_update_work();
       }
     }
     // compute projected nodal gradients
