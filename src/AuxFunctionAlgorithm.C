@@ -58,6 +58,8 @@ AuxFunctionAlgorithm::execute()
 
   auxFunction_->setup(time);
 
+  // mesh motion updates the coordinates on the device
+  coordinates->sync_to_host();
   field_->sync_to_host();
   stk::mesh::Selector selector =
     stk::mesh::selectUnion(partVec_) & stk::mesh::selectField(*field_);
